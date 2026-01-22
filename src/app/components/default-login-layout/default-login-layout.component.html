@@ -6,20 +6,18 @@
        <ng-content></ng-content>
        <div class="btn-wrapper">
         <button
-                class="btn-primary"
-            >
-                {{ primaryBtnText }}
-            </button>
+                class="btn-primary" (click)="submit()"
+                [disabled]="disablePrimaryBtn">{{ primaryBtnText }}</button>
             <div class="divider">
                 <div></div>
                 <span>or</span>
                 <div></div>
             </div>
-            <button class="btn-secondary">{{ secondaryBtnText }}</button>
+            <button class="btn-secondary" (click)="navigate()">{{ secondaryBtnText }}</button>
        </div>
     </section>
     <section class="main-section">
-        <h1>Controle total da sua infraestrutura virtual</h1>
+        <h1>Complete Control over your virtual infrastructure</h1>
 <img class="vm-img" src="https://icons.veryicon.com/png/o/miscellaneous/gwidc_1/virtual-virtual-virtual-machine.png"/>
 
     </section>

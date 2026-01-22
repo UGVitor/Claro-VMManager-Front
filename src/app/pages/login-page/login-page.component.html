@@ -1,10 +1,20 @@
-<app-default-login-layout
-  title="Login into your account"
-  primaryBtnText="Login Now"
-  secondaryBtnText="Signup Now"
->
-<form [formGroup]="loginForm">
+<app-default-login-layout title="Login into your account" primaryBtnText="Login Now" secondaryBtnText="Signup Now" (submit)="submit()"
+(navigate)="navigate()"
+[disablePrimaryBtn]="!loginForm.valid">
+  <form [formGroup]="loginForm">
+    <app-primary-input
+    formControlName="email"
+    inputName="email"
+    type="email"
+    label="Email"
+    placeholder="developer.vitord@gmail.com"></app-primary-input>
 
-</form>
-
+        <app-primary-input
+        formControlName="password"
+    inputName="password"
+    type="password"
+    label="Password"
+    placeholder="Super secret password"></app-primary-input>
+  </form>
+  <span></span>
 </app-default-login-layout>
