@@ -5,31 +5,43 @@ import { HomeComponent } from './pages/home/home.component';
 import { AuthguardService } from './services/authguard.service';
 import { VmcreateComponent } from './pages/vmcreate/vmcreate.component';
 import { VmupdateComponent } from './pages/vmupdate/vmupdate.component';
+import { DashboardComponent } from './pages/dashboard/dashboard.component';
 
 export const routes: Routes = [
 
 
-  {path: "login",
+  {
+    path: "login",
     component: LoginPageComponent
-},
-{path: "signup",
+  },
+  {
+    path: "signup",
     component: SignupComponent
-},
+  },
 
-{path: "home",
+  {
+    path: "home",
     component: HomeComponent,
     canActivate: [AuthguardService]
-},
-{path: "vmcreate",
+  },
+
+  {
+    path: "vmcreate",
     component: VmcreateComponent,
     canActivate: [AuthguardService]
-},
+  },
 
-{
-  path: 'vmupdate/:id',
-  loadComponent: () =>
-    import('./pages/vmupdate/vmupdate.component')
-      .then(m => m.VmupdateComponent),
-  canActivate: [AuthguardService]
-}
+  {
+    path: 'vmupdate/:id',
+    loadComponent: () =>
+      import('./pages/vmupdate/vmupdate.component')
+        .then(m => m.VmupdateComponent),
+    canActivate: [AuthguardService]
+  },
+
+  {
+    path: "dashboard",
+    component: DashboardComponent,
+    canActivate: [AuthguardService]
+  },
 ];
