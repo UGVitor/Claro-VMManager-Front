@@ -1,0 +1,34 @@
+<app-default-login-layout title="Signin and Start Today" primaryBtnText="Signup Now" secondaryBtnText="Login Now" (submit)="submit()"
+(navigate)="navigate()"
+[disablePrimaryBtn]="!signupForm.valid">
+  <form [formGroup]="signupForm">
+    <app-primary-input
+    formControlName="name"
+    inputName="name"
+    type="text"
+    label="Name"
+    placeholder="Vitor Dias"></app-primary-input>
+
+    <app-primary-input
+    formControlName="email"
+    inputName="email"
+    type="email"
+    label="Email"
+    placeholder="developer.vitord@gmail.com"></app-primary-input>
+
+        <app-primary-input
+        formControlName="password"
+    inputName="password"
+    type="password"
+    label="Password"
+    placeholder="Super secret password"></app-primary-input>
+
+    <app-primary-input
+        formControlName="confirmPassword"
+    inputName="confirmPassword"
+    type="password"
+    label="Confirm your Password"
+    placeholder="Confirm your Super Secret password"></app-primary-input>
+  </form>
+  <span></span>
+</app-default-login-layout>
