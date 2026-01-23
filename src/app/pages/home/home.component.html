@@ -1,1 +1,107 @@
-<p>home works!</p>
+<section class="vm-container">
+  <h2>Virtual Machines</h2>
+
+  <!-- Barra de pesquisa -->
+  <div class="vm-actions">
+    <input
+      type="text"
+      placeholder="Search by ID"
+      [(ngModel)]="searchId"
+      (input)="filterVMs()"
+    />
+  </div>
+
+  <!-- Quando não há VMs -->
+  <div *ngIf="vms?.length === 0" class="empty-state">
+    <p>No virtual machines found.</p>
+  </div>
+
+  <!-- Lista de VMs -->
+  <table *ngIf="(filteredVMs?.length || 0) > 0" class="vm-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>CPU</th>
+        <th>RAM</th>
+        <th>Memory</th>
+        <th>Disk</th>
+        <th>Status</th>
+        <th>Created At</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let vm of filteredVMs">
+        <td>{{ vm.id }}</td>
+        <td>
+          <input
+            type="text"
+            [(ngModel)]="vm.name"
+            placeholder="VM Name"
+          />
+        </td>
+        <td>
+          <input
+            type="number"
+            [(ngModel)]="vm.cpu"
+            min="1"
+          />
+        </td>
+        <td>
+          <input
+            type="number"
+            [(ngModel)]="vm.ram"
+            min="1"
+          /> GB
+        </td>
+        <td>
+          <input
+            type="number"
+            [(ngModel)]="vm.memory"
+            min="1"
+          /> GB
+        </td>
+        <td>
+          <input
+            type="number"
+            [(ngModel)]="vm.disk"
+            min="1"
+          /> GB
+        </td>
+        <td>
+          <span class="status" [ngClass]="vm.status.toLowerCase()">
+            {{ vm.status }}
+          </span>
+        </td>
+        <td>{{ vm.dataCriacao | date:'dd/MM/yyyy HH:mm' }}</td>
+        <td class="action-buttons">
+          <button (click)="updateVM(vm)" class="update">Update</button>
+          <button (click)="deleteVM(vm.id)" class="delete">Delete</button>
+          <!-- Botões dinâmicos de status -->
+<div class="status-buttons">
+  <!-- RUNNING -->
+  <ng-container *ngIf="vm.status === 'RUNNING'">
+    <button (click)="stopVM(vm)" class="stop">Stop</button>
+    <button (click)="suspendVM(vm)" class="suspend">Suspend</button>
+  </ng-container>
+
+  <!-- STOPPED -->
+  <ng-container *ngIf="vm.status === 'STOPPED'">
+    <button (click)="startVM(vm)" class="start">Start</button>
+    <button (click)="suspendVM(vm)" class="suspend">Suspend</button>
+  </ng-container>
+
+  <!-- SUSPENDED -->
+  <ng-container *ngIf="vm.status === 'SUSPENDED'">
+    <button (click)="startVM(vm)" class="start">Start</button>
+    <button (click)="stopVM(vm)" class="stop">Stop</button>
+  </ng-container>
+</div>
+
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
