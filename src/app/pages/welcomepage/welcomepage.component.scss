@@ -1,0 +1,125 @@
+/* Wrapper da página */
+.welcome-wrapper {
+  height: 100vh;
+  background: linear-gradient(135deg, #7001fd, #9b4dff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Card central */
+.welcome-card {
+  background: #ffffff;
+  color: #333;
+  width: 420px;
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  animation: fadeIn 0.6s ease-in-out;
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 0.3rem;
+    color: #7001fd;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+    color: #555;
+  }
+
+  p {
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+    color: #666;
+  }
+
+  .author {
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* Botões */
+.buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.btn-login {
+  background-color: #7001fd;
+  color: #fff;
+
+  &:hover {
+    background-color: #5c00d4;
+  }
+}
+
+.btn-signup {
+  background-color: transparent;
+  color: #7001fd;
+  border: 2px solid #7001fd;
+
+  &:hover {
+    background-color: #7001fd;
+    color: #fff;
+  }
+}
+
+/* Footer */
+footer {
+  margin-top: 1.8rem;
+  font-size: 0.8rem;
+  color: #aaa;
+
+  .links {
+    margin-top: 0.4rem;
+
+    a {
+      color: #aaa;
+      text-decoration: none;
+      font-weight: 500;
+
+      &:hover {
+        color: #7001fd;
+      }
+    }
+  }
+}
+
+/* Animação */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsivo */
+@media (max-width: 480px) {
+  .welcome-card {
+    width: 90%;
+    padding: 2rem;
+  }
+}

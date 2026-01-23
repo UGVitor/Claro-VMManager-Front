@@ -1,0 +1,41 @@
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="navbar-left">
+    <span class="navbar-logo">VM Manager</span>
+  </div>
+
+  <div class="navbar-right">
+    <a routerLink="/home" routerLinkActive="active">Home</a>
+    <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/tasklist" routerLinkActive="active">TaskList</a>
+  </div>
+</nav>
+
+<!-- Conteúdo -->
+<section class="task-container">
+  <h2>Executed VM Tasks</h2>
+
+  <table *ngIf="tasks.length > 0">
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>VM Name</th>
+        <th>Action</th>
+        <th>Date & Time</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let task of tasks">
+        <td>{{ task.username }}</td>
+        <td>{{ task.vmName }}</td>
+        <td>{{ task.action }}</td>
+        <td>{{ task.executedAt | date:'dd/MM/yyyy HH:mm:ss' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="empty" *ngIf="tasks.length === 0">
+    No task executions found.
+  </p>
+</section>

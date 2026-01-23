@@ -6,6 +6,8 @@ import { AuthguardService } from './services/authguard.service';
 import { VmcreateComponent } from './pages/vmcreate/vmcreate.component';
 import { VmupdateComponent } from './pages/vmupdate/vmupdate.component';
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
+import { TaskListComponent } from './components/task-list/task-list.component';
+import { WelcomepageComponent } from './pages/welcomepage/welcomepage.component';
 
 export const routes: Routes = [
 
@@ -44,4 +46,15 @@ export const routes: Routes = [
     component: DashboardComponent,
     canActivate: [AuthguardService]
   },
+  {
+    path: "tasklist",
+    component: TaskListComponent
+  },
+
+    {
+    path: "",
+    component: WelcomepageComponent
+  },
+
+
 ];

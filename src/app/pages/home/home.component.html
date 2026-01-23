@@ -6,6 +6,7 @@
   <div class="navbar-right">
     <a routerLink="/home" routerLinkActive="active">Home</a>
     <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/tasklist" routerLinkActive="active">TaskList</a>
   </div>
 </nav>
 <section class="vm-container">
@@ -56,7 +57,7 @@
 
           <!-- CPU -->
           <td>
-            <input type="number" [value]="vm.cpu" readonly class="readonly-input" />
+            <input type="number" [value]="vm.cpu" readonly class="readonly-input" />cores
           </td>
 
           <!-- RAM -->
