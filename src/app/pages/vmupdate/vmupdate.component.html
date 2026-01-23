@@ -1,0 +1,126 @@
+<section class="vm-container">
+
+  <form #updateVMForm="ngForm" (ngSubmit)="updateVM()" class="vm-form">
+    <h2>Update Virtual Machine</h2>
+
+    <!-- NAME -->
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input
+        id="name"
+        type="text"
+        name="name"
+        [(ngModel)]="vm.name"
+        required
+        minlength="5"
+        placeholder="VM name"
+        #nameCtrl="ngModel"
+        [class.error-input]="nameCtrl.invalid && (nameCtrl.touched || updateVMForm.submitted)"
+      />
+
+      <small *ngIf="nameCtrl.invalid && (nameCtrl.touched || updateVMForm.submitted)">
+        Name must have at least 5 characters
+      </small>
+    </div>
+
+    <!-- CPU -->
+    <div class="form-group">
+      <label for="cpu">CPU</label>
+      <input
+        id="cpu"
+        type="number"
+        name="cpu"
+        [(ngModel)]="vm.cpu"
+        required
+        min="0.1"
+        step="0.1"
+        #cpuCtrl="ngModel"
+        [class.error-input]="cpuCtrl.invalid && (cpuCtrl.touched || updateVMForm.submitted)"
+      />
+
+      <small *ngIf="cpuCtrl.invalid && (cpuCtrl.touched || updateVMForm.submitted)">
+        CPU must be greater than 0
+      </small>
+    </div>
+
+    <!-- RAM -->
+    <div class="form-group">
+      <label for="ram">RAM (GB)</label>
+      <input
+        id="ram"
+        type="number"
+        name="ram"
+        [(ngModel)]="vm.ram"
+        required
+        min="0.1"
+        step="0.1"
+        #ramCtrl="ngModel"
+        [class.error-input]="ramCtrl.invalid && (ramCtrl.touched || updateVMForm.submitted)"
+      />
+
+      <small *ngIf="ramCtrl.invalid && (ramCtrl.touched || updateVMForm.submitted)">
+        RAM must be greater than 0
+      </small>
+    </div>
+
+    <!-- MEMORY -->
+    <div class="form-group">
+      <label for="memory">Memory (GB)</label>
+      <input
+        id="memory"
+        type="number"
+        name="memory"
+        [(ngModel)]="vm.memory"
+        required
+        min="0.1"
+        step="0.1"
+        #memoryCtrl="ngModel"
+        [class.error-input]="memoryCtrl.invalid && (memoryCtrl.touched || updateVMForm.submitted)"
+      />
+
+      <small *ngIf="memoryCtrl.invalid && (memoryCtrl.touched || updateVMForm.submitted)">
+        Memory must be greater than 0
+      </small>
+    </div>
+
+    <!-- DISK -->
+    <div class="form-group">
+      <label for="disk">Disk (GB)</label>
+      <input
+        id="disk"
+        type="number"
+        name="disk"
+        [(ngModel)]="vm.disk"
+        required
+        min="0.1"
+        step="0.1"
+        #diskCtrl="ngModel"
+        [class.error-input]="diskCtrl.invalid && (diskCtrl.touched || updateVMForm.submitted)"
+      />
+
+      <small *ngIf="diskCtrl.invalid && (diskCtrl.touched || updateVMForm.submitted)">
+        Disk must be greater than 0
+      </small>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="form-actions">
+      <button
+        type="submit"
+        class="save"
+        [disabled]="updateVMForm.invalid"
+      >
+        Save Changes
+      </button>
+
+      <button
+        type="button"
+        class="cancel"
+        routerLink="/home"
+      >
+        Cancel
+      </button>
+    </div>
+
+  </form>
+</section>

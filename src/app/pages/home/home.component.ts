@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
+import { Router, RouterModule } from '@angular/router';
 
 export interface VirtualMachineResponseDTO {
   id: number;
@@ -17,7 +18,7 @@ export interface VirtualMachineResponseDTO {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, HttpClientModule, FormsModule],
+  imports: [CommonModule, HttpClientModule, FormsModule, RouterModule],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
@@ -36,12 +37,20 @@ export class HomeComponent implements OnInit {
 
   private readonly API_URL = 'http://localhost:8080/vm/v1';
 
-  constructor(private http: HttpClient) { }
+
+  constructor(private http: HttpClient, private router: Router) { }
 
   ngOnInit(): void {
     this.loadVMs();
   }
+  goToCreateVM() {
+    if (this.vms.length >= 5) {
+      alert('You can only create up to 5 virtual machines.');
+      return;
+    }
 
+    this.router.navigate(['/vmcreate']);
+  }
   /** Carregar todas VMs */
   loadVMs(): void {
     this.loading = true;
@@ -76,40 +85,6 @@ export class HomeComponent implements OnInit {
     }
   }
 
-  /** Alterna entre modo edição e salvar alterações */
-  toggleEditVM(vm: VirtualMachineResponseDTO): void {
-    if (this.editingVMs[vm.id]) {
-      // Se estava em edição, salva alterações
-      this.updateVM(vm);
-    }
-    // Alterna o estado de edição
-    this.editingVMs[vm.id] = !this.editingVMs[vm.id];
-  }
-
-  /** Atualizar VM (nome, CPU, RAM, memory, disk) */
-  updateVM(vm: VirtualMachineResponseDTO): void {
-      if (!vm.name || vm.name.trim().length < 5) {
-    alert('Name must have at least 5 characters.');
-    return; // cancela a atualização
-  }
-    const updatePayload = {
-      name: vm.name,
-      cpu: vm.cpu,
-      ram: vm.ram,
-      memory: vm.memory,
-      disk: vm.disk
-    };
-
-    this.http.patch<VirtualMachineResponseDTO>(`${this.API_URL}/${vm.id}`, updatePayload)
-      .subscribe({
-        next: (updatedVM) => {
-          console.log('VM updated:', updatedVM);
-          this.loadVMs(); // atualizar lista
-        },
-        error: (err) => console.error('Error updating VM:', err)
-      });
-  }
-
   /** Deletar VM */
   deleteVM(id: number): void {
     this.http.delete(`${this.API_URL}/${id}`)
@@ -136,7 +111,17 @@ export class HomeComponent implements OnInit {
   suspendVM(vm: VirtualMachineResponseDTO): void {
     this.updateVMStatus(vm, 'SUSPENDED');
   }
+  startAll(): void {
+    this.vms.forEach(vm => this.startVM(vm));
+  }
 
+  stopAll(): void {
+    this.vms.forEach(vm => this.stopVM(vm));
+  }
+
+  suspendAll(): void {
+    this.vms.forEach(vm => this.suspendVM(vm));
+  }
   /** Atualizar status de forma genérica */
   private updateVMStatus(vm: VirtualMachineResponseDTO, newStatus: 'RUNNING' | 'STOPPED' | 'SUSPENDED'): void {
     const statusPayload = { status: newStatus };
@@ -147,44 +132,6 @@ export class HomeComponent implements OnInit {
           this.loadVMs();
         },
         error: (err) => console.error('Error updating status:', err)
-      });
-  }
-
-  /** Abrir modal de criação de VM */
-  openCreateVMModal(): void {
-    this.newVM = {}; // resetar formulário
-    this.showCreateVMModal = true;
-  }
-
-  /** Fechar modal de criação */
-  closeCreateVMModal(): void {
-    this.showCreateVMModal = false;
-  }
-
-  /** Criar VM */
-  createVM(): void {
-    if (!this.newVM.name || !this.newVM.cpu || !this.newVM.ram || !this.newVM.memory || !this.newVM.disk) {
-      return; // validação simples
-    }
-
-    const payload = {
-      name: this.newVM.name,
-      cpu: this.newVM.cpu,
-      ram: this.newVM.ram,
-      memory: this.newVM.memory,
-      disk: this.newVM.disk
-    };
-
-    this.http.post<VirtualMachineResponseDTO>(this.API_URL, payload)
-      .subscribe({
-        next: (createdVM) => {
-          console.log('VM created:', createdVM);
-          this.loadVMs(); // atualizar lista
-          this.closeCreateVMModal();
-        },
-        error: (err) => {
-          console.error('Error creating VM:', err);
-        }
       });
   }
 

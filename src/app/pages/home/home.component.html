@@ -10,116 +10,106 @@
   <div *ngIf="vms?.length === 0" class="empty-state">
     <p>No virtual machines found.</p>
   </div>
-
+  <!-- Botões para alterar status de todas as VMs -->
+  <div class="bulk-actions" *ngIf="(filteredVMs?.length || 0) > 0">
+    <button (click)="startAll()" class="start-all">Start All</button>
+    <button (click)="stopAll()" class="stop-all">Stop All</button>
+    <button (click)="suspendAll()" class="suspend-all">Suspend All</button>
+  </div>
   <!-- Lista de VMs -->
-  <table *ngIf="(filteredVMs?.length || 0) > 0" class="vm-table">
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>CPU</th>
-        <th>RAM</th>
-        <th>Memory</th>
-        <th>Disk</th>
-        <th>Status</th>
-        <th>Created At</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
+  <div class="table-wrapper">
+    <table *ngIf="(filteredVMs?.length || 0) > 0" class="vm-table">
+      <thead>
 
-    <tbody>
-      <tr *ngFor="let vm of filteredVMs">
-        <td>{{ vm.id }}</td>
-        <td>
-          <input type="text" [(ngModel)]="vm.name" [readonly]="!editingVMs[vm.id]" placeholder="VM Name" [ngClass]="{'error-input': vm.name && vm.name.trim().length < 5}"/>
-        </td>
-        <td>
-          <input type="number" [(ngModel)]="vm.cpu" [readonly]="!editingVMs[vm.id]" min="1" />
-        </td>
-        <td>
-          <input type="number" [(ngModel)]="vm.ram" [readonly]="!editingVMs[vm.id]" min="1" /> GB
-        </td>
-        <td>
-          <input type="number" [(ngModel)]="vm.memory" [readonly]="!editingVMs[vm.id]" min="1" /> GB
-        </td>
-        <td>
-          <input type="number" [(ngModel)]="vm.disk" [readonly]="!editingVMs[vm.id]" min="1" /> GB
-        </td>
 
-        <td>
-          <span class="status" [ngClass]="vm.status.toLowerCase()">
-            {{ vm.status }}
-          </span>
-        </td>
-        <td>{{ vm.dataCriacao | date:'dd/MM/yyyy HH:mm' }}</td>
-        <td class="action-buttons">
-          <button (click)="toggleEditVM(vm)" class="update">
-            {{ editingVMs[vm.id] ? 'Save' : 'Edit' }}
-          </button>
-          <button (click)="deleteVM(vm.id)" class="delete">Delete</button>
-          <!-- Botões dinâmicos de status -->
-          <div class="status-buttons">
-            <!-- RUNNING -->
-            <ng-container *ngIf="vm.status === 'RUNNING'">
-              <button (click)="stopVM(vm)" class="stop">Stop</button>
-              <button (click)="suspendVM(vm)" class="suspend">Suspend</button>
-            </ng-container>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>CPU</th>
+          <th>RAM</th>
+          <th>Memory</th>
+          <th>Disk</th>
+          <th>Status</th>
+          <th>Created At</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
 
-            <!-- STOPPED -->
-            <ng-container *ngIf="vm.status === 'STOPPED'">
-              <button (click)="startVM(vm)" class="start">Start</button>
-              <button (click)="suspendVM(vm)" class="suspend">Suspend</button>
-            </ng-container>
+      <tbody>
+        <tr *ngFor="let vm of filteredVMs">
+          <td>{{ vm.id }}</td>
 
-            <!-- SUSPENDED -->
-            <ng-container *ngIf="vm.status === 'SUSPENDED'">
-              <button (click)="startVM(vm)" class="start">Start</button>
-              <button (click)="stopVM(vm)" class="stop">Stop</button>
-            </ng-container>
-          </div>
+          <!-- Nome -->
+          <td>
+            <input type="text" [value]="vm.name" readonly class="readonly-input" />
+          </td>
 
-        </td>
-      </tr>
-    </tbody>
-  </table>
+          <!-- CPU -->
+          <td>
+            <input type="number" [value]="vm.cpu" readonly class="readonly-input" />
+          </td>
+
+          <!-- RAM -->
+          <td>
+            <input type="number" [value]="vm.ram" readonly class="readonly-input" /> GB
+          </td>
+
+          <!-- Memory -->
+          <td>
+            <input type="number" [value]="vm.memory" readonly class="readonly-input" /> GB
+          </td>
+
+          <!-- Disk -->
+          <td>
+            <input type="number" [value]="vm.disk" readonly class="readonly-input" /> GB
+          </td>
+
+          <!-- Status -->
+          <td>
+            <span class="status" [ngClass]="vm.status.toLowerCase()">
+              {{ vm.status }}
+            </span>
+          </td>
+
+          <!-- Data -->
+          <td>{{ vm.dataCriacao | date:'dd/MM/yyyy HH:mm' }}</td>
+
+          <!-- Ações -->
+          <td class="action-buttons">
+            <button class="update" [routerLink]="['/vmupdate', vm.id]">
+              Edit
+            </button>
+
+            <button (click)="deleteVM(vm.id)" class="delete">Delete</button>
+
+            <!-- Botões dinâmicos de status -->
+            <div class="status-buttons">
+              <ng-container *ngIf="vm.status === 'RUNNING'">
+                <button (click)="stopVM(vm)" class="stop">Stop</button>
+                <button (click)="suspendVM(vm)" class="suspend">Suspend</button>
+              </ng-container>
+
+              <ng-container *ngIf="vm.status === 'STOPPED'">
+                <button (click)="startVM(vm)" class="start">Start</button>
+                <button (click)="suspendVM(vm)" class="suspend">Suspend</button>
+              </ng-container>
+
+              <ng-container *ngIf="vm.status === 'SUSPENDED'">
+                <button (click)="startVM(vm)" class="start">Start</button>
+                <button (click)="stopVM(vm)" class="stop">Stop</button>
+              </ng-container>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
   <!-- Botão para criar nova VM -->
   <div class="vm-actions">
-    <button (click)="openCreateVMModal()" class="create-vm">Create VM</button>
+    <button class="create-vm" (click)="goToCreateVM()">
+      Create VM
+    </button>
+
   </div>
-
-  <!-- Modal de criação -->
-  <div class="modal" *ngIf="showCreateVMModal">
-    <div class="modal-content">
-      <h3>Create New Virtual Machine</h3>
-      <form #createVMForm="ngForm" (ngSubmit)="createVM()">
-        <div class="form-group">
-          <label for="name" >Name</label>
-          <input type="text" id="name" [(ngModel)]="newVM.name" name="name" required minlength="5"
-           [ngClass]="{'error-input': newVM.name && newVM.name.trim().length < 5}"/>
-        </div>
-        <div class="form-group">
-          <label for="cpu">CPU</label>
-          <input type="number" id="cpu" [(ngModel)]="newVM.cpu" name="cpu" required min="1" />
-        </div>
-        <div class="form-group">
-          <label for="ram">RAM (GB)</label>
-          <input type="number" id="ram" [(ngModel)]="newVM.ram" name="ram" required min="1" />
-        </div>
-        <div class="form-group">
-          <label for="memory">Memory (GB)</label>
-          <input type="number" id="memory" [(ngModel)]="newVM.memory" name="memory" required min="1" />
-        </div>
-        <div class="form-group">
-          <label for="disk">Disk (GB)</label>
-          <input type="number" id="disk" [(ngModel)]="newVM.disk" name="disk" required min="1" />
-        </div>
-
-        <div class="modal-actions">
-          <button type="submit" [disabled]="createVMForm.invalid" class="save">Create</button>
-          <button type="button" (click)="closeCreateVMModal()" class="cancel">Cancel</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
 </section>
